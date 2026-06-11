@@ -6,6 +6,8 @@ namespace Flow.Launcher.Plugin.RepositoryQuickLauncher.UI;
 
 public class SettingsViewModel : BaseModel
 {
+    private string _webUrl = string.Empty;
+
     public Settings Settings { get; }
 
     public ObservableCollection<string> WindowsDirectoriesCollection { get; }
@@ -14,9 +16,20 @@ public class SettingsViewModel : BaseModel
 
     public CommandSettingsViewModel CommandSettingsViewModel { get; }
 
+    public string WebUrl
+    {
+        get => _webUrl;
+        set
+        {
+            _webUrl = value;
+            OnPropertyChanged();
+        }
+    }
+
     public SettingsViewModel(Settings settings)
     {
         Settings = settings;
+        _webUrl = Settings.WebUrl;
         WindowsDirectoriesCollection = new ObservableCollection<string>(
             Settings.WindowsDirectories
         );
@@ -35,5 +48,7 @@ public class SettingsViewModel : BaseModel
             .Select(u => u.Trim())
             .Where(u => u.Length > 0)
             .ToList();
+
+        Settings.WebUrl = WebUrl.Trim();
     }
 }

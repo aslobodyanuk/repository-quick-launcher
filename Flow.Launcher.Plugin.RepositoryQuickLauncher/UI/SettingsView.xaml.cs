@@ -107,4 +107,9 @@ public partial class SettingsView : UserControl
 
         Save();
     }
+
+    private void WebUrlInputLostFocus(object sender, RoutedEventArgs e)
+    {
+        Save();
+    }
 }

@@ -18,13 +18,30 @@
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
       <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
     <ContentControl x:Name="CommandSettingsPanelHost" Grid.Row="0" />
 
-    <Separator Grid.Row="1" Style="{StaticResource SettingPanelSeparatorStyle}" />
+    <StackPanel Grid.Row="1" Margin="{StaticResource SettingPanelItemTopBottomMargin}">
+      <TextBlock Text="Web URL" />
+      <TextBlock
+        Margin="0,4,0,4"
+        FontSize="12"
+        Foreground="Gray"
+        Text="Use {repositoryName} as placeholder (e.g. https://github.com/organization/{repositoryName})"
+        TextWrapping="Wrap"
+      />
+      <TextBox
+        x:Name="WebUrlInput"
+        LostFocus="WebUrlInputLostFocus"
+        Text="{Binding WebUrl, UpdateSourceTrigger=PropertyChanged}"
+      />
+    </StackPanel>
 
-    <Grid Grid.Row="2">
+    <Separator Grid.Row="2" Style="{StaticResource SettingPanelSeparatorStyle}" />
+
+    <Grid Grid.Row="3">
       <Grid.RowDefinitions>
         <RowDefinition Height="*" />
         <RowDefinition Height="Auto" />
@@ -69,9 +86,9 @@
       </DockPanel>
     </Grid>
 
-    <Separator Grid.Row="3" Style="{StaticResource SettingPanelSeparatorStyle}" />
+    <Separator Grid.Row="4" Style="{StaticResource SettingPanelSeparatorStyle}" />
 
-    <Grid Grid.Row="4">
+    <Grid Grid.Row="5">
       <Grid.RowDefinitions>
         <RowDefinition Height="*" />
         <RowDefinition Height="Auto" />

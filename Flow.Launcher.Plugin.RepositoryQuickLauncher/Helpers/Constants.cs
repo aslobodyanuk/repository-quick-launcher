@@ -7,4 +7,5 @@ public static class Constants
     public const string CodeCommand = "code";
     public const string ExplorerCommand = "explorer";
     public const string ExplorerExecutable = "explorer.exe";
+    public const string RepositoryNamePlaceholder = "{repositoryName}";
 }

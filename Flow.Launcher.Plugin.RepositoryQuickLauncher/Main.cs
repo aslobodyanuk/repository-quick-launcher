@@ -82,7 +82,7 @@ public class RepositoryQuickLauncher : IPlugin, ISettingProvider, IReloadable, I
             return new List<Result>();
         }
 
-        return _settings
+        List<Result> contextMenuResults = _settings
             .CommandSettings.Select(commandSetting => new Result
             {
                 Title = $"Open in {commandSetting.Name}",
@@ -97,6 +97,25 @@ public class RepositoryQuickLauncher : IPlugin, ISettingProvider, IReloadable, I
                 },
             })
             .ToList();
+
+        if (!string.IsNullOrWhiteSpace(_settings.WebUrl))
+        {
+            contextMenuResults.Add(
+                new Result
+                {
+                    Title = "Open in Web",
+                    SubTitle = WebOpener.BuildUrl(_settings.WebUrl, repository),
+                    IcoPath = Constants.IconPath,
+                    Action = _ =>
+                    {
+                        WebOpener.Open(repository, _context, _settings.WebUrl);
+                        return true;
+                    },
+                }
+            );
+        }
+
+        return contextMenuResults;
     }
 
     private List<Result> GetResults(string queryString, CommandSetting defaultCommand)

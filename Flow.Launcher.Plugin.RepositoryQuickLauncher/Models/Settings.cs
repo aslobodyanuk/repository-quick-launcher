@@ -12,6 +12,8 @@ public class Settings
     public List<CommandSetting> CommandSettings { get; set; } =
         CommandSetting.CreateInitialCommandSettings();
 
+    public string WebUrl { get; set; } = string.Empty;
+
     public CommandSetting? GetDefaultCommandSetting()
     {
         return CommandSettings.FirstOrDefault(command => command.IsDefault);
